@@ -18,7 +18,7 @@ class MemcacheCache extends BaseCache implements CacheInterface
 
     public function get(string $key, mixed $default = null): mixed
     {
-        $data = $this->memcache->get($key);
+        $data = $this->memcache->get($this->prefix.$key);
         return $data !== false ? unserialize($data) : $default;
     }
 
@@ -26,12 +26,12 @@ class MemcacheCache extends BaseCache implements CacheInterface
     {
         $value = serialize($value);
         $ttl = $this->normalizeTTL($ttl);
-        return $this->memcache->set($key, $value, $ttl) !== false;
+        return $this->memcache->set($this->prefix.$key, $value, $ttl) !== false;
     }
 
     public function delete(string $key): bool
     {
-        return $this->memcache->delete($key) !== false;
+        return $this->memcache->delete($this->prefix.$key) !== false;
     }
 
     public function clear(): bool
@@ -66,7 +66,7 @@ class MemcacheCache extends BaseCache implements CacheInterface
 
     public function has(string $key): bool
     {
-        return $this->memcache->get($key) !== false;
+        return $this->memcache->get($this->prefix.$key) !== false;
     }
 
 }

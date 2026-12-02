@@ -5,17 +5,27 @@ namespace Wind\Cache;
 abstract class BaseCache
 {
 
-    // protected $prefix;
+    protected string $prefix;
 
     protected function init()
     {
-        // $this->prefix = config('cache.prefix', '');
+        $this->prefix = config('cache.prefix', '');
     }
 
-    // protected function keys($keys)
-    // {
-    //     return array_map(fn($k) => $this->prefix.$k, $keys);
-    // }
+    /**
+     * 为批量操作的 key 统一加上前缀
+     *
+     * @param iterable $keys
+     * @return array
+     */
+    protected function keys(iterable $keys): array
+    {
+        $result = [];
+        foreach ($keys as $key) {
+            $result[] = $this->prefix.$key;
+        }
+        return $result;
+    }
 
     protected function normalizeTTL(null|int|\DateInterval $ttl=null)
     {
